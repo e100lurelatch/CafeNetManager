@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <!-- Kết nối SQL Server + đọc App.config -->
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.0" />
     <!-- Trình duyệt nhúng để mở trang thanh toán PayPal -->
