@@ -1,4 +1,6 @@
-﻿using CafeNetManager.Models;
+﻿using CafeNetManager.DAL;
+using CafeNetManager.Models;
+using CafeNetManager.Services;
 using CafeNetManager.Views;
 using ClosedXML.Excel;
 using Microsoft.Win32;
@@ -8,6 +10,7 @@ using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
+using System.ComponentModel;
 
 namespace CafeNetManager.ViewModels
 {
@@ -30,39 +33,41 @@ namespace CafeNetManager.ViewModels
         }
 
         public ICommand RefreshCommand { get; }
-        public ICommand AddCommand { get; } 
+        public ICommand AddCommand { get; }
+        public ICommand EditCommand { get; }
         public ICommand ImportCommand { get; }
         public ICommand DeleteCommand { get; }
         public ICommand SearchCommand { get; }
+        private readonly SqlDrinkService _drinkService = null!;
 
         public MenuViewModel()
         {
-            // Khởi tạo dữ liệu mẫu ban đầu
-            _allDrinks = new List<Drink>
-            {
-                new Drink { DrinkId = 1, Name = "Cafe đen nóng/đá", Price = 10000, Category = "Cà phê" },
-                new Drink { DrinkId = 2, Name = "Cafe sữa nóng/đá", Price = 15000, Category = "Cà phê" },
-                new Drink { DrinkId = 3, Name = "Cam vắt", Price = 30000, Category = "Nước ép" },
-                new Drink { DrinkId = 4, Name = "Trà đào cam sả", Price = 25000, Category = "Trà" }
-            };
-
-            Drinks = new ObservableCollection<Drink>(_allDrinks);
-
             RefreshCommand = new RelayCommand(_ => RefreshData());
-
             AddCommand = new RelayCommand(_ => AddNewDrink());
-
+            EditCommand = new RelayCommand(_ => EditSelectedDrink());
             DeleteCommand = new RelayCommand(_ => DeleteSelectedDrink());
-
             ImportCommand = new RelayCommand(_ => ImportFromExcel());
-
             SearchCommand = new RelayCommand(_ => SearchDrinks());
+
+            // 1. Kiểm tra nếu đang ở XAML Designer thì dừng lại ngay
+            if (DesignerProperties.GetIsInDesignMode(new DependencyObject()))
+            {
+                Drinks = new ObservableCollection<Drink>();
+                return;
+            }
+
+
+            _drinkService = new SqlDrinkService();
+            _allDrinks = _drinkService.GetAllDrinks();
+            Drinks = new ObservableCollection<Drink>(_allDrinks);
         }
 
         private List<Drink> _allDrinks = new List<Drink>();
         private void RefreshData()
         {
-            SearchKeyword = string.Empty; // Xóa trắng ô tìm kiếm
+            SearchKeyword = string.Empty;
+
+            _allDrinks = _drinkService.GetAllDrinks();
             Drinks.Clear();
             foreach (var item in _allDrinks)
             {
@@ -75,30 +80,69 @@ namespace CafeNetManager.ViewModels
         {
             var dialog = new AddDrinkWindow();
 
-            // ShowDialog() sẽ khóa màn hình chính lại cho đến khi người dùng nhập xong và đóng Dialog
             if (dialog.ShowDialog() == true && dialog.NewDrink != null)
             {
-                // Tự động sinh DrinkId tiếp theo
-                int nextId = _allDrinks.Any() ? _allDrinks.Max(d => d.DrinkId) + 1 : 1;
-                dialog.NewDrink.DrinkId = nextId;
+                try
+                {
+                    // 1. Lưu xuống SQL Server và lấy DrinkId tự tăng từ Database
+                    int createdId = _drinkService.AddDrink(dialog.NewDrink);
+                    dialog.NewDrink.DrinkId = createdId;
 
-                // Thêm vào cả danh sách gốc và bảng hiển thị
-                _allDrinks.Add(dialog.NewDrink);
-                Drinks.Add(dialog.NewDrink);
+                    // 2. Thêm vào danh sách hiển thị trên UI
+                    _allDrinks.Add(dialog.NewDrink);
+                    Drinks.Add(dialog.NewDrink);
 
-                // Tự động bôi sáng chọn luôn món vừa thêm trên bảng
-                SelectedDrink = dialog.NewDrink;
+                    // 3. Tự động chọn món vừa thêm
+                    SelectedDrink = dialog.NewDrink;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Lỗi khi lưu món vào Database:\n{ex.Message}", "Lỗi SQL", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        private void EditSelectedDrink()
+        {
+            if (SelectedDrink == null)
+            {
+                MessageBox.Show("Vui lòng chọn một món trong danh sách để sửa!", "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            // Truyền món đang chọn sang cửa sổ AddDrinkWindow (hoặc DrinkDialogWindow)
+            var dialog = new AddDrinkWindow(SelectedDrink);
+
+            if (dialog.ShowDialog() == true && dialog.NewDrink != null)
+            {
+                try
+                {
+
+                    dialog.NewDrink.DrinkId = SelectedDrink.DrinkId;
+
+                    _drinkService.UpdateDrink(dialog.NewDrink);
+
+                    int indexAll = _allDrinks.FindIndex(d => d.DrinkId == SelectedDrink.DrinkId);
+                    if (indexAll != -1) _allDrinks[indexAll] = dialog.NewDrink;
+
+                    int indexUi = Drinks.IndexOf(SelectedDrink);
+                    if (indexUi != -1) Drinks[indexUi] = dialog.NewDrink;
+
+                    SelectedDrink = dialog.NewDrink;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Lỗi khi cập nhật món:\n{ex.Message}", "Lỗi SQL", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
         }
         private void DeleteSelectedDrink()
         {
-            // 1. Kiểm tra xem người dùng đã click chọn dòng nào trên bảng chưa
             if (Drinks.Count == 0)
             {
                 MessageBox.Show("Danh sách thực đơn hiện đang trống!", "Thông báo");
                 return;
             }
-
 
             if (SelectedDrink != null)
             {
@@ -110,23 +154,25 @@ namespace CafeNetManager.ViewModels
 
                 if (result == MessageBoxResult.Yes)
                 {
+                    _drinkService.DeleteDrink(SelectedDrink.DrinkId); // Xóa dưới SQL
+                    _allDrinks.Remove(SelectedDrink);
                     Drinks.Remove(SelectedDrink);
-                    SelectedDrink = null; // Bỏ chọn sau khi xóa
+                    SelectedDrink = null;
                 }
             }
-
-            else 
+            else
             {
                 var result = MessageBox.Show(
-                $"XÓA TOÀN BỘ {Drinks.Count} món trong danh sách ?",
-                "Thông báo",
-                MessageBoxButton.YesNo,
-                MessageBoxImage.Warning);
+                    $"XÓA TOÀN BỘ {Drinks.Count} món trong danh sách ?",
+                    "Thông báo",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
 
                 if (result == MessageBoxResult.Yes)
                 {
-                    _allDrinks.Clear(); // Xóa sạch danh sách gốc
-                    Drinks.Clear();     // Xóa sạch bảng hiển thị
+                    _drinkService.DeleteAllDrinks(); // Xóa toàn bộ dưới SQL
+                    _allDrinks.Clear();
+                    Drinks.Clear();
                 }
             }
         }

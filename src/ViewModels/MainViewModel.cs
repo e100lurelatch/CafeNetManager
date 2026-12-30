@@ -147,6 +147,14 @@ namespace CafeNetManager.ViewModels
                     CurrentView = new MenuView();
                     break;
 
+                // THÊM NHÁNH NÀY CHO NÚT "LOẠI MÓN ĂN":
+                case "CategoryManagement":
+                    CurrentTitle = "Quản lý loại món ăn";
+                    CurrentSubtitle = "Thêm, sửa, xóa các nhóm danh mục đồ uống và thức ăn";
+                    // TODO: Sau khi tạo xong CategoryView, đổi dòng dưới thành: CurrentView = new CategoryView();
+                    CurrentView = new CategoryView();
+                    break;
+
                 case "Promotion":
                     CurrentTitle = "Ưu đãi";
                     CurrentSubtitle = "Quản lý mã giảm giá và chương trình khuyến mãi";

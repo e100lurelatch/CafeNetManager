@@ -23,13 +23,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="Views\Images\logo.jpg" />
-    <None Remove="Views\Images\shop.jpg" />
+    <None Remove="Images\logo.jpg" />
+    <None Remove="Images\shop.jpg" />
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Views\Images\logo.jpg" />
-    <Resource Include="Views\Images\shop.jpg" />
+    <Resource Include="Images\logo.jpg" />
+    <Resource Include="Images\shop.jpg" />
   </ItemGroup>
 
 </Project>

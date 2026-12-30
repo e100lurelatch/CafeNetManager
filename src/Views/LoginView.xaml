@@ -24,7 +24,7 @@
                 </Grid.ColumnDefinitions>
                 <Grid Grid.Column="0">
                     <!-- Sử dụng ảnh hạt cà phê/ly nước rõ nét, KHÔNG dùng BlurEffect -->
-                    <Image Source="/Views/Images/shop.jpg" Stretch="UniformToFill" HorizontalAlignment="Center"/>
+                    <Image Source="/Images/shop.jpg" Stretch="UniformToFill" HorizontalAlignment="Center"/>
                 </Grid>
                 <!-- Bên trái -->
                 <!-- CỘT 1: BÊN PHẢI FORM ĐĂNG NHẬP-->
@@ -90,7 +90,7 @@
             BorderThickness="4"
             Panel.ZIndex="10" RenderTransformOrigin="1.333,0.481">
             <Border.Background>
-                <ImageBrush ImageSource="/Views/Images/logo.jpg" Stretch="UniformToFill"/>
+                <ImageBrush ImageSource="/Images/logo.jpg" Stretch="UniformToFill"/>
             </Border.Background>
         </Border>
     </Grid>

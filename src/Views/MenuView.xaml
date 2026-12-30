@@ -149,6 +149,22 @@
 
                         <TextBlock Text="Danh mục:" Foreground="#9E9E9E" FontSize="12"/>
                         <TextBlock Text="{Binding SelectedDrink.Category}" FontWeight="SemiBold" Foreground="White"/>
+
+                        <Border Height="140" Width="140" Background="#252525" BorderBrush="#3F3F46" 
+                            BorderThickness="1" CornerRadius="8" Margin="0,12,0,16" HorizontalAlignment="Center">
+                            <Image Source="{Binding SelectedDrink.FullImagePath}" Stretch="UniformToFill"/>
+                        </Border>
+
+                        <TextBlock Text="Mô tả:" Foreground="#9E9E9E" FontSize="12" Margin="0,12,0,6"/>
+
+                        <Border Background="#252525" BorderBrush="#333333" BorderThickness="1" 
+                                CornerRadius="6" Padding="10" MinHeight="80" MaxHeight="140">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <TextBlock Text="{Binding SelectedDrink.Description}"
+                                           Foreground="#E4E4E7" FontSize="13" LineHeight="18"
+                                           TextWrapping="Wrap"/>    
+                            </ScrollViewer>
+                        </Border>
                     </StackPanel>
                 </Border>
             </Expander>
