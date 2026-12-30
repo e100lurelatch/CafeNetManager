@@ -142,3 +142,39 @@ INSERT INTO Promotions(Code, Name, DiscountType, DiscountValue, MinOrderAmount, 
  (N'TET2026',    N'Ưu đãi Tết (đã hết hạn)',     0, 20,    0,      NULL,  '2026-01-20', '2026-02-20', NULL);
 GO
 /* ========================= HẾT MODULE 02 ========================= */
+
+/* =====================================================================
+   MODULE 01 - QUÂN: Bổ sung cột cho Drinks & Bảng Danh mục Loại món (Categories)
+   Chạy lại cả file vẫn an toàn (có IF COL_LENGTH và IF OBJECT_ID).
+   ===================================================================== */
+
+-- 1. Thêm 2 cột Mô tả & Đường dẫn ảnh cho bảng Drinks
+IF COL_LENGTH('dbo.Drinks', 'Description') IS NULL
+    ALTER TABLE Drinks ADD Description NVARCHAR(500) NULL;
+
+IF COL_LENGTH('dbo.Drinks', 'ImagePath') IS NULL
+    ALTER TABLE Drinks ADD ImagePath NVARCHAR(255) NULL;
+GO
+
+-- 2. Tạo bảng Danh mục Loại món ăn (Categories)
+IF OBJECT_ID(N'dbo.Categories') IS NULL
+CREATE TABLE Categories (
+    CategoryId   INT IDENTITY(1,1) PRIMARY KEY,
+    CategoryName NVARCHAR(50) NOT NULL UNIQUE
+);
+GO
+
+IF NOT EXISTS (SELECT 1 FROM Categories)
+INSERT INTO Categories (CategoryName) VALUES 
+    (N'Cà phê'), 
+    (N'Trà'), 
+    (N'Sinh tố'), 
+    (N'Bánh');
+GO
+
+-- 3. Tắt cơ chế nhảy số +1000 của IDENTITY khi khởi động lại SQL Server
+IF CAST(SERVERPROPERTY('ProductMajorVersion') AS INT) >= 14
+    ALTER DATABASE SCOPED CONFIGURATION SET IDENTITY_CACHE = OFF;
+GO
+/* ========================= HẾT MODULE 01 ========================= */
+
