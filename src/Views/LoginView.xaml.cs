@@ -27,9 +27,6 @@ namespace CafeNetManager.Views
                 if (taiKhoan != null)
                 {
                     UserSession.CurrentUser = taiKhoan;
-
-                    MessageBox.Show("Đăng nhập thành công!");
-
                     MainWindow mainWindow = new MainWindow();
                     mainWindow.Show();
 
@@ -38,7 +35,7 @@ namespace CafeNetManager.Views
 
                 else
                 {
-                    MessageBox.Show("Tên đăng nhập hoặc mật khẩu không đúng!");
+                    MessageBox.Show("Không tìm thấy tài khoản!");
                 }
             }
             catch (Exception ex)

@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <!-- Kết nối SQL Server + đọc App.config -->
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.0" />
     <!-- Trình duyệt nhúng để mở trang thanh toán PayPal -->
@@ -22,13 +23,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="Views\Images\logo.jpg" />
-    <None Remove="Views\Images\shop.jpg" />
+    <None Remove="Images\logo.jpg" />
+    <None Remove="Images\shop.jpg" />
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="Views\Images\logo.jpg" />
-    <Resource Include="Views\Images\shop.jpg" />
+    <Resource Include="Images\logo.jpg" />
+    <Resource Include="Images\shop.jpg" />
   </ItemGroup>
 
 </Project>

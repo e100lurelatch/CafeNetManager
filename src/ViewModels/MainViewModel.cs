@@ -139,6 +139,21 @@ namespace CafeNetManager.ViewModels
                         "\uE713",
                         "Cấu hình khu vực, số lượng và trạng thái bàn của quán.");
                     break;
+                    // Thêm tính năng QLTD
+                case "MenuManagement":
+                    CurrentTitle = "Quản lý thực đơn";
+                    CurrentSubtitle = "Thêm, sửa, xóa và quản lý danh sách đồ uống, món ăn";
+                    // TODO: Thay Placeholder bằng View thật: CurrentView = new PromotionView();
+                    CurrentView = new MenuView();
+                    break;
+
+                // THÊM NHÁNH NÀY CHO NÚT "LOẠI MÓN ĂN":
+                case "CategoryManagement":
+                    CurrentTitle = "Quản lý loại món ăn";
+                    CurrentSubtitle = "Thêm, sửa, xóa các nhóm danh mục đồ uống và thức ăn";
+                    // TODO: Sau khi tạo xong CategoryView, đổi dòng dưới thành: CurrentView = new CategoryView();
+                    CurrentView = new CategoryView();
+                    break;
 
                 case "Promotion":
                     CurrentTitle = "Ưu đãi";
