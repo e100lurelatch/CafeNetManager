@@ -19,5 +19,26 @@ namespace CafeNetManager.Views
         {
             InitializeComponent();
         }
+
+        private void DrinksDataGrid_LoadingRow(object sender, System.Windows.Controls.DataGridRowEventArgs e)
+        {
+            e.Row.Header = (e.Row.GetIndex() + 1).ToString();
+        }
+
+        private void DrinksDataGrid_UnloadingRow(object sender, System.Windows.Controls.DataGridRowEventArgs e)
+        {
+            // Tự động cập nhật lại STT cho các dòng còn lại ngay khi xóa 1 dòng
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                for (int i = 0; i < DrinksDataGrid.Items.Count; i++)
+                {
+                    if (DrinksDataGrid.ItemContainerGenerator.ContainerFromIndex(i) is System.Windows.Controls.DataGridRow row)
+                    {
+                        row.Header = (i + 1).ToString();
+                    }
+                }
+            }), System.Windows.Threading.DispatcherPriority.Background);
+        }
+
     }
 }

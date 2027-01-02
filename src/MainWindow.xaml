@@ -145,11 +145,11 @@
             <Setter Property="Padding" Value="18,16"/>
         </Style>
 
-        <!-- DataTemplate cho trang mặc định "Tổng quan" -->
+        <!-- DataTemplate cho trang mặc định "Tổng quan" --><!--
         <DataTemplate DataType="{x:Type vm:DashboardHomeContent}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Margin="0,0,0,8">
-                    <!-- Khối chào mừng đơn giản -->
+                    --><!-- Khối chào mừng đơn giản --><!--
                     <Border Background="#1E1E1E"
                             BorderBrush="#2C2C2C"
                             BorderThickness="1"
@@ -183,7 +183,7 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- 4 thẻ thống kê phẳng -->
+                    --><!-- 4 thẻ thống kê phẳng --><!--
                     <UniformGrid Columns="4">
                         <Border Style="{StaticResource StatCardBorderStyle}" Margin="0,0,12,0">
                             <StackPanel>
@@ -271,7 +271,7 @@
                     </UniformGrid>
                 </StackPanel>
             </ScrollViewer>
-        </DataTemplate>
+        </DataTemplate>-->
     </Window.Resources>
 
     <Grid>
