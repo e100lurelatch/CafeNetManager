@@ -248,6 +248,5 @@ namespace CafeNetManager.ViewModels
                 Drinks.Add(item);
             }
         }
-
     }
 }

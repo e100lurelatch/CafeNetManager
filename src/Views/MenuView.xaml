@@ -66,8 +66,10 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
-            <DataGrid ItemsSource="{Binding Drinks}"
+            <DataGrid x:Name="DrinksDataGrid"
+                      ItemsSource="{Binding Drinks}"
                       SelectedItem="{Binding SelectedDrink}"
+                      LoadingRow="DrinksDataGrid_LoadingRow"
                       AutoGenerateColumns="False"
                       CanUserAddRows="False"
                       IsReadOnly="True"
@@ -117,7 +119,16 @@
                 </DataGrid.CellStyle>
 
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Mã món" Binding="{Binding DrinkId}" Width="85"/>
+                    <DataGridTemplateColumn Header="STT" Width="70">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=Header}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    
                     <DataGridTextColumn Header="Tên món" Binding="{Binding Name}" Width="2*"/>
                     <DataGridTextColumn Header="Giá" Binding="{Binding Price, StringFormat={}{0:N0} đ}" Width="*"/>
                     <DataGridTextColumn Header="Loại món" Binding="{Binding Category}" Width="1.5*"/>

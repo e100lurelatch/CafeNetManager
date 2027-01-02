@@ -12,7 +12,7 @@ namespace CafeNetManager.Services
         public List<Drink> GetAllDrinks()
         {
             var list = new List<Drink>();
-            string sql = "SELECT DrinkId, Name, Category, Price, IsAvailable, Description, ImagePath FROM Drinks";
+            string sql = "SELECT DrinkId, Name, Category, Price, IsAvailable, Description, ImagePath FROM Drinks ORDER BY DrinkId ASC";
             DataTable dt = DataProvider.Instance.ExecuteQuery(sql);
 
             foreach (DataRow row in dt.Rows)

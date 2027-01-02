@@ -117,7 +117,8 @@ namespace CafeNetManager.ViewModels
                 case "Dashboard":
                     CurrentTitle = "Tổng quan";
                     CurrentSubtitle = "Chào mừng quay trở lại hệ thống quản lý ÊM COFFEE";
-                    CurrentView = new DashboardHomeContent(CurrentUserName, CurrentDateText);
+                    //CurrentView = new DashboardHomeContent(CurrentUserName, CurrentDateText);
+                    CurrentView = new DashboardView();
                     break;
 
                 case "Table":
@@ -143,7 +144,7 @@ namespace CafeNetManager.ViewModels
                 case "MenuManagement":
                     CurrentTitle = "Quản lý thực đơn";
                     CurrentSubtitle = "Thêm, sửa, xóa và quản lý danh sách đồ uống, món ăn";
-                    // TODO: Thay Placeholder bằng View thật: CurrentView = new PromotionView();
+                    // TODO: Thay Placeholder bằng View thật: CurrentView = new MenuView(); -
                     CurrentView = new MenuView();
                     break;
 
